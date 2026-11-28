@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PassDen — 100% Offline, Zero-Knowledge Password Manager, 2FA Authenticator, Secure Notes, and Digital Card & ID Vault for Android." />
+  <title>PassDen — Offline Password Manager &amp; Secure Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F9FC;
+      --surface: #FFFFFF;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --accent: #1D4ED8;
+      --accent-hover: #1E40AF;
+      --accent-soft: rgba(29, 78, 216, 0.08);
+      --border: #E2E8F0;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    [data-theme="dark"] {
+      --bg: #000000;
+      --surface: #141416;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --accent: #3B82F6;
+      --accent-hover: #60A5FA;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --border: #26262A;
+      --shadow: none;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 20px 16px 48px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-link {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 10px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-link:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .theme-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .app-emblem {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: var(--accent);
+      display: inline-grid;
+      place-items: center;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 24px rgba(29, 78, 216, 0.22);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero-card h1 {
+      font-size: 2.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      line-height: 1.22;
+    }
+
+    .hero-subtitle {
+      max-width: 580px;
+      margin: 0 auto 24px;
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 11px 20px;
+      border-radius: 14px;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 11px 20px;
+      border-radius: 14px;
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-card {
+        padding: 28px 20px;
+      }
+      .hero-card h1 {
+        font-size: 1.65rem;
+      }
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+    }
+
+    .feature-card h2 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .transparency-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .transparency-card h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .transparency-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      max-width: 520px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar">
+      <a class="brand" href="./">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect width="28" height="28" rx="8" fill="#1D4ED8"/>
+          <path d="M14 7.5C11.79 7.5 10 9.29 10 11.5C10 13.15 11 14.57 12.43 15.18L11.75 20.5H16.25L15.57 15.18C17 14.57 18 13.15 18 11.5C18 9.29 16.21 7.5 14 7.5Z" fill="#FFFFFF"/>
+        </svg>
+        <span>PassDen</span>
+      </a>
+      <div class="nav-actions">
+        <a class="nav-link" href="privacy-policy">Privacy</a>
+        <a class="nav-link" href="terms-of-service">Terms</a>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero-card">
+      <div class="app-emblem" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 28 28" fill="none">
+          <path d="M14 6.5C11.51 6.5 9.5 8.51 9.5 11C9.5 12.86 10.62 14.46 12.23 15.15L11.45 21.5H16.55L15.77 15.15C17.38 14.46 18.5 12.86 18.5 11C18.5 8.51 16.49 6.5 14 6.5Z" fill="#FFFFFF"/>
+        </svg>
+      </div>
+      <div>
+        <span class="badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          100% Offline &bull; AES-256-GCM Encrypted
+        </span>
+      </div>
+      <h1>Your Vault. Locally Sealed.<br/>Zero Cloud Servers.</h1>
+      <p class="hero-subtitle">
+        PassDen is an offline-first password manager, 2FA authenticator, secure notes vault, and digital card &amp; ID organizer for Android—built with hardware-backed encryption and zero ads.
+      </p>
+      <div class="cta-group">
+        <span class="btn-primary" aria-label="Google Play Release Status">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="5" y="2" width="14" height="20" rx="3"/>
+            <line x1="12" y1="18" x2="12.01" y2="18"/>
+          </svg>
+          Coming Soon on Google Play
+        </span>
+        <a class="btn-secondary" href="privacy-policy">Read Privacy Policy</a>
+      </div>
+    </section>
+
+    <section class="features-grid" aria-label="Key Features">
+      <article class="feature-card">
+        <div class="icon-box" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="3"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <h2>Hardware-Backed Local Vault</h2>
+        <p>All credentials, notes, and documents are sealed locally using 256-bit AES-GCM keys protected by AndroidKeyStore.</p>
+      </article>
+
+      <article class="feature-card">
+        <div class="icon-box" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <h2>Offline 2FA Authenticator</h2>
+        <p>Generate time-based one-time passwords (TOTP) offline with on-device QR scanning and encrypted secret storage.</p>
+      </article>
+
+      <article class="feature-card">
+        <div class="icon-box" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="5" width="20" height="14" rx="3"/>
+            <line x1="2" y1="10" x2="22" y2="10"/>
+          </svg>
+        </div>
+        <h2>Cards, Passbooks &amp; IDs</h2>
+        <p>Organize debit/credit cards, bank passbooks, and government identity records in clean, offline encrypted templates.</p>
+      </article>
+
+      <article class="feature-card">
+        <div class="icon-box" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <h2>Zero-Knowledge Backups</h2>
+        <p>Export encrypted .passden files to local folders or opt into client-side encrypted Google Drive AppData backups.</p>
+      </article>
+    </section>
+
+    <section class="transparency-card">
+      <div>
+        <h3>Proudly Non-Profit &amp; Transparent</h3>
+        <p>No subscriptions, no paywalls, no tracking SDKs, and no developer servers holding your vault data.</p>
+      </div>
+      <div class="cta-group">
+        <a class="btn-secondary" href="privacy-policy">Privacy Policy</a>
+        <a class="btn-secondary" href="terms-of-service">Terms of Service</a>
+      </div>
+    </section>
+
+    <footer>
+      <div>Developed by <strong>Pritam Saha</strong> &bull; Support: <a href="mailto:support@passden.app">support@passden.app</a></div>
+      <div>
+        <a href="./">Home</a> &middot;
+        <a href="privacy-policy">Privacy Policy</a> &middot;
+        <a href="terms-of-service">Terms of Service</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('passden_legal_theme');
+    if (savedTheme) {
+      root.setAttribute('data-theme', savedTheme);
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      root.setAttribute('data-theme', 'dark');
+    }
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('passden_legal_theme', next);
+    });
+  </script>
+</body>
+</html>
